@@ -1,0 +1,6 @@
+{
+  "name": "متصفح Alaghalab - بيئة الويب الحديثة",
+  "description": "تطبيق ويب تقدمي (PWA) لمتصفح ويب متكامل ببنية متعددة العمليات وعزل أمني، مدير تحميلات متطور، ومساعد ذكاء اصطناعي مدمج للترجمة وتلخيص المقالات ونسخ الصوت.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
