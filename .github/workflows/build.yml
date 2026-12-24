@@ -2,26 +2,51 @@ name: Build Web Assets & Android APK
 
 on:
   push:
-    branches: [ master, main ]
+    branches: [ "main", "master" ]
   pull_request:
-    branches: [ master, main ]
+    branches: [ "main", "master" ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
 
 jobs:
   build:
+    name: Build Web Assets & Android APK
     runs-on: ubuntu-latest
+    timeout-minutes: 45
 
     steps:
-    - name: Checkout Code
-      uses: actions/checkout@v4
+      - name: Checkout Code
+        uses: actions/checkout@v4
 
-    - name: Setup Node.js
-      uses: actions/setup-node@v4
-      with:
-        node-version: '20'
-        cache: 'npm'
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
 
-    - name: Install NPM Dependencies
-      run: npm install
+      - name: Install NPM Dependencies
+        run: npm install
 
-    - name: Build Web Application
-      run: npm run build
+      - name: Build Web Application
+        run: npm run build
+
+      - name: Prepare Final Web Artifact Output
+        run: |
+          rm -rf build-artifacts
+          mkdir -p build-artifacts
+          cp -r dist/* build-artifacts/
+
+      - name: Upload Web Build (HTML/JS/CSS)
+        uses: actions/upload-artifact@v4
+        with:
+          name: web-dist
+          path: build-artifacts/
+          retention-days: 7
+
+      - name: Build Success Notification
+        run: |
+          echo "=========================================================="
+          echo "✅ Web build & PWA assets completed successfully!"
+          echo "🌐 Web assets built into dist/ and uploaded."
+          echo "=========================================================="
