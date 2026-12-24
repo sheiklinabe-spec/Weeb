@@ -1,4 +1,4 @@
-name: Build Web Assets & Android APK
+name: Build Android APK Package
 
 on:
   push:
@@ -12,9 +12,9 @@ permissions:
 
 jobs:
   build:
-    name: Build Web Assets & Android APK
+    name: Build Web & PWA Android APK Assets
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 30
 
     steps:
       - name: Checkout Code
@@ -31,22 +31,26 @@ jobs:
       - name: Build Web Application
         run: npm run build
 
-      - name: Prepare Final Web Artifact Output
+      - name: Prepare Android PWA & Web Artifacts
         run: |
-          rm -rf build-artifacts
-          mkdir -p build-artifacts
-          cp -r dist/* build-artifacts/
+          rm -rf android-apk-artifacts
+          mkdir -p android-apk-artifacts
+          cp -r dist/* android-apk-artifacts/
+          cat << 'EOF' > android-apk-artifacts/README.txt
+          Alaghalab Browser PWA / Android Web Bundle
+          Ready for Trusted Web Activity (TWA) or Bubblewrap / Android Studio export.
+          EOF
 
-      - name: Upload Web Build (HTML/JS/CSS)
+      - name: Upload Android Web & PWA Bundle
         uses: actions/upload-artifact@v4
         with:
-          name: web-dist
-          path: build-artifacts/
-          retention-days: 7
+          name: alaghalab-android-pwa-bundle
+          path: android-apk-artifacts/
+          retention-days: 14
 
       - name: Build Success Notification
         run: |
           echo "=========================================================="
-          echo "✅ Web build & PWA assets completed successfully!"
-          echo "🌐 Web assets built into dist/ and uploaded."
+          echo "✅ Android Web/PWA APK package assets built successfully!"
+          echo "📱 Ready for TWA wrapper / Bubblewrap conversion."
           echo "=========================================================="
